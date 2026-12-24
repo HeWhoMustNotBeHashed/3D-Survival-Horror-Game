@@ -7,10 +7,8 @@ using UnityEngine.InputSystem;
 // Look at an object and press E to hold it on the left side of your view. Press E again to drop it.
 //
 // Put this script on the Main Camera.
-// Pickable objects need: the tag set below ("canPickUp"), a Rigidbody and a Collider.
-//
-// This script does NOT parent anything, change layers, or touch your torch or camera setup.
-// It works with the new Input System, the old one, or "Both" (Project Settings > Player > Active Input Handling).
+// Pickable objects need: the tag "canPickUp", a Rigidbody and a Collider.
+// Items stay on "Default" and move to "HeldItem" only while held (drawn by an Overlay camera).
 [DefaultExecutionOrder(100)] // run after the camera has moved this frame, so the held object doesn't jitter
 public class SimplePickUp : MonoBehaviour
 {
@@ -24,12 +22,23 @@ public class SimplePickUp : MonoBehaviour
     public Vector3 holdOffset = new Vector3(-0.7f, -0.4f, 1.0f);
     [Tooltip("Only if the held object looks turned the wrong way (degrees). Example: 0, 90, 0")]
     public Vector3 rotationOffset = Vector3.zero;
-    [Tooltip("How far to keep the held object away from walls, in metres.")]
+
+    [Header("Drawing and dropping")]
+    [Tooltip("Layer drawn by the overlay camera. Used only while an item is held.")]
+    public string heldLayerName = "HeldItem";
+    [Tooltip("How far from walls a dropped object is placed, in metres.")]
     public float wallPadding = 0.3f;
 
     private Rigidbody heldRb;
     private Collider[] heldColliders;
     private readonly RaycastHit[] hitBuffer = new RaycastHit[16];
+
+    void Start()
+    {
+        // every pickable item begins on Default, even if it was saved on another layer
+        foreach (GameObject item in GameObject.FindGameObjectsWithTag(pickUpTag))
+            SetLayer(item.transform, 0); // 0 = Default
+    }
 
     void Update()
     {
@@ -78,10 +87,26 @@ public class SimplePickUp : MonoBehaviour
         // switch the colliders off while held, so the object can't shove the player around
         heldColliders = heldRb.GetComponentsInChildren<Collider>();
         SetColliders(false);
+
+        int heldLayer = LayerMask.NameToLayer(heldLayerName);
+        if (heldLayer >= 0) SetLayer(heldRb.transform, heldLayer);
+        else Debug.LogWarning($"SimplePickUp: there is no layer called '{heldLayerName}'.");
     }
 
     void Drop()
     {
+        // If a wall is between us and the object, bring it back to our side before letting go.
+        Vector3 start = transform.position;
+        Vector3 toObject = heldRb.transform.position - start;
+        float distance = toObject.magnitude;
+        Vector3 dir = toObject.normalized;
+
+        float safe = distance;
+        if (Cast(start, dir, distance + wallPadding, out RaycastHit wall))
+            safe = Mathf.Min(distance, Mathf.Max(0.1f, wall.distance - wallPadding));
+        heldRb.transform.position = start + dir * safe;
+
+        SetLayer(heldRb.transform, 0); // back to Default
         SetColliders(true);
         heldRb.isKinematic = false; // gravity takes over, it falls to the floor
         heldRb = null;
@@ -95,31 +120,20 @@ public class SimplePickUp : MonoBehaviour
             if (c != null) c.enabled = on;
     }
 
+    void SetLayer(Transform item, int layer)
+    {
+        foreach (Transform t in item.GetComponentsInChildren<Transform>(true))
+            t.gameObject.layer = layer;
+    }
+
     // ---------------------------------------------------------------- holding
 
     void MoveHeldObject()
     {
-        Vector3 start = transform.position;
-
-        // Work out the hold point from the camera's directions. This ignores the camera's scale on purpose,
-        // so a squashed camera/player can't push the object to the wrong place.
-        Vector3 target = start
+        Vector3 target = transform.position
                        + transform.right * holdOffset.x
                        + transform.up * holdOffset.y
                        + transform.forward * holdOffset.z;
-
-        // If a wall is between the camera and the hold point, pull the object back so it doesn't go through it.
-        Vector3 toTarget = target - start;
-        float distance = toTarget.magnitude;
-        if (distance > 0.001f)
-        {
-            Vector3 dir = toTarget / distance;
-            if (Cast(start, dir, distance + wallPadding, out RaycastHit wall))
-            {
-                float safe = Mathf.Max(0.1f, wall.distance - wallPadding);
-                target = start + dir * Mathf.Min(distance, safe);
-            }
-        }
 
         // Stay upright and turn only left/right with the camera.
         Quaternion rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f) * Quaternion.Euler(rotationOffset);

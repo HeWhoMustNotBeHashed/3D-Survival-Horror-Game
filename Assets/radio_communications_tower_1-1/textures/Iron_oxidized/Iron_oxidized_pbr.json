@@ -1,0 +1,24 @@
+{
+  "material": "Iron oxidized",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Iron_oxidized_Albedo.png",
+    "normal": "Iron_oxidized_Normal.png",
+    "height": "Iron_oxidized_Height.png",
+    "ao": "Iron_oxidized_AO.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Iron_oxidized_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "height": {
+    "midlevel": 0.5,
+    "scale": 0.009999999776482582
+  },
+  "ior": 1.5
+}

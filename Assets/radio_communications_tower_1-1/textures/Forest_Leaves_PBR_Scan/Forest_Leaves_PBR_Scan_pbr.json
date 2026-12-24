@@ -1,0 +1,18 @@
+{
+  "material": "Forest Leaves PBR Scan",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Forest_Leaves_PBR_Scan_Albedo.png",
+    "normal": "Forest_Leaves_PBR_Scan_Normal.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Forest_Leaves_PBR_Scan_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.4500000476837158
+}

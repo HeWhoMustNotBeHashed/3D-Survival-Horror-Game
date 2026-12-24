@@ -1,0 +1,20 @@
+{
+  "material": "Rust 17 pale",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Rust_17_pale_Albedo.png",
+    "normal": "Rust_17_pale_Normal.png",
+    "height": "Rust_17_pale_Height.png",
+    "ao": "Rust_17_pale_AO.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Rust_17_pale_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.4500000476837158
+}

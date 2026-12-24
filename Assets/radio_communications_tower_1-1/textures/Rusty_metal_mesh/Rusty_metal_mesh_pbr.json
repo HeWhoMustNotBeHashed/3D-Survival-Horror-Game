@@ -1,0 +1,19 @@
+{
+  "material": "Rusty metal mesh",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Rusty_metal_mesh_Albedo.png",
+    "normal": "Rusty_metal_mesh_Normal.png",
+    "opacity": "Rusty_metal_mesh_Opacity.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Rusty_metal_mesh_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.4500000476837158
+}

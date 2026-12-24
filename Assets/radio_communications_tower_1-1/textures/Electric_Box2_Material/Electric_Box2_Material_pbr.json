@@ -1,0 +1,18 @@
+{
+  "material": "Electric_Box2_Material",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Electric_Box2_Material_Albedo.png",
+    "normal": "Electric_Box2_Material_Normal.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Electric_Box2_Material_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.5
+}

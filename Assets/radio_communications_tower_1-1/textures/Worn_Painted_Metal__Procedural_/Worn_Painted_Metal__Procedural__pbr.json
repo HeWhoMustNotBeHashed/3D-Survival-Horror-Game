@@ -1,0 +1,20 @@
+{
+  "material": "Worn Painted Metal (Procedural)",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Worn_Painted_Metal__Procedural__Albedo.png",
+    "normal": "Worn_Painted_Metal__Procedural__Normal.png",
+    "height": "Worn_Painted_Metal__Procedural__Height.png",
+    "ao": "Worn_Painted_Metal__Procedural__AO.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Worn_Painted_Metal__Procedural__MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.5
+}

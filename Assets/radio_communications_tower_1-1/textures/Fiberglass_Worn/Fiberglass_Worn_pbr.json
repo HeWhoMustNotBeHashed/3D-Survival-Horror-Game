@@ -1,0 +1,18 @@
+{
+  "material": "Fiberglass Worn",
+  "generator": "Blender 5.2.0 LTS / Mat-Baker",
+  "resolution": 512,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Fiberglass_Worn_Albedo.png",
+    "normal": "Fiberglass_Worn_Normal.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "Fiberglass_Worn_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.5
+}
