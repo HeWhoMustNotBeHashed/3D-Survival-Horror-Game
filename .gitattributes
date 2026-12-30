@@ -1,2 +1,14 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Ignore TextMesh Pro and subfolders (fix the extra space)
+Assets/TextMesh?Pro/** linguist-vendored
+
+# Ignore all ShaderLab and Rich Text file types from language detection
+*.shader linguist-detectable=false
+*.cginc linguist-detectable=false
+*.hlsl linguist-detectable=false
+*.shadergraph linguist-detectable=false
+*.shadersubgraph linguist-detectable=false
+*.compute linguist-detectable=false
+*.rtf linguist-detectable=false
